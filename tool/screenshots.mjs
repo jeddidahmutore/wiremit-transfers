@@ -47,7 +47,12 @@ const phone = await browser.newContext({ viewport: { width: 412, height: 915 }, 
 let page = await open(phone);
 await shot(page, "01_transfers");
 
-if (await tap(page, /^Pending$/)) await shot(page, "02_pending_filter");
+// Scroll down to the transfer list, then filter it to pending transfers.
+await page.mouse.move(206, 600);
+await page.mouse.wheel(0, 900);
+await wait(1500);
+await tap(page, /^Pending$/);
+await shot(page, "02_transfer_list");
 await page.close();
 
 page = await open(phone);

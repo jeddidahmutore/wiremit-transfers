@@ -4,7 +4,7 @@ First version of Wiremit's transfers service: customers send USD to recipients t
 Wiremit charges **3% of the amount, minimum USD 2.00**, and the customer pays the amount plus the fee.
 Amounts must be between **USD 10.00 and USD 1,000.00**.
 
-Built by Jeddidah Mutore Jephtah for the Graduate Trainee (Engineering) take-home practical.
+Built by Jeddidah Mutore Jephtah as a take-home practical for Wiremit's Graduate Trainee (Engineering) application.
 
 | Part | Where |
 |---|---|
@@ -22,6 +22,21 @@ Flutter app ──HTTP/JSON──▶ FastAPI (app/main.py) ──SQL──▶ Po
                               │
                               └── app/fees.py (the one place the fee rule lives)
 ```
+
+## Screenshots
+
+The Flutter app running in a browser against the real API and the seed data. CI takes these
+with Playwright on every push to `main` ([`tool/screenshots.mjs`](tool/screenshots.mjs)), so they always match the code.
+
+| Transfers | Transfer list (pending) | New transfer |
+|---|---|---|
+| <img src="docs/screenshots/01_transfers.png" width="260"> | <img src="docs/screenshots/02_transfer_list.png" width="260"> | <img src="docs/screenshots/03_new_transfer.png" width="260"> |
+| **Fee quote** | **Transfer created** | **Cancel a pending transfer** |
+| <img src="docs/screenshots/04_fee_quote.png" width="260"> | <img src="docs/screenshots/05_transfer_created.png" width="260"> | <img src="docs/screenshots/06_cancel_transfer.png" width="260"> |
+
+Wide screens get a two column layout:
+
+<img src="docs/screenshots/07_desktop_layout.png" width="800">
 
 ---
 
@@ -114,6 +129,7 @@ and checks each one does its job.
 1. API tests against a PostgreSQL service container, after running all three SQL files.
 2. Flutter `analyze` and `test`.
 3. A Docker job that runs `docker compose up --build --wait`, calls the live API (a valid and an invalid transfer), and runs the tests inside Docker.
+4. A screenshots job that starts the API on the seed data, builds the Flutter web app, takes the screenshots above with Playwright and commits them to `docs/screenshots` (pushes to `main` only).
 
 ---
 
