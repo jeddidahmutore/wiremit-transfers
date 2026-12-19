@@ -4,7 +4,7 @@ First version of Wiremit's transfers service: customers send USD to recipients t
 Wiremit charges **3% of the amount, minimum USD 2.00**, and the customer pays the amount plus the fee.
 Amounts must be between **USD 10.00 and USD 1,000.00**.
 
-Built by Jeddidah Mutore Jephtah as a take-home practical for Wiremit's Graduate Trainee (Engineering) application.
+Built by Jeddidah Jephtah Mutore as a take-home practical for Wiremit's Graduate Trainee (Engineering) application.
 
 | Part | Where |
 |---|---|
